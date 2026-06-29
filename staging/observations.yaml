@@ -1,0 +1,106 @@
+observations:
+  - id: O01
+    timestamp: "2026-06-22T00:28"
+    provenance: ai-executed
+    content: >
+      Fable-5[1m] has the highest accuracy among runs that produce a model
+      (0.638) yet fails to produce a model 46% of the time; its failures are the
+      same early-crash mode (0.77h vs 2.76h, error log 65KB vs 17KB) and are
+      spread evenly across all 7 benchmarks (~2 each).
+    context: "exp02 Fable-5 paradox section"
+    potential_type: claim
+    bound_to: [N03]
+    promoted: true
+    promoted_to: "logic/claims.md:C06"
+    crystallized_via: empirical-resolution
+    stale: false
+  - id: O02
+    timestamp: "2026-06-22T00:30"
+    provenance: ai-executed
+    content: >
+      Contamination is concentrated in OpenCode-hosted weaker open models
+      (minimax-m2.5 17%, minimax-m2.1 16%, kimi-k2.5 15%) plus opus-4.6 (14%),
+      and zero for opus-4.5/glm-5.2/gpt-5.5/fable-5. Possible harness or
+      capability interaction with contamination propensity.
+    context: "exp01 H4/H5 contamination-by-agent"
+    potential_type: claim
+    bound_to: [N02, N11]
+    promoted: false
+    promoted_to: null
+    crystallized_via: null
+    stale: false
+    # iter4 update: contamination is now better explained by C08 (judge precision)
+    # than by a clean agent-propensity story; the harness interaction (H-next-E)
+    # is still open. Keep staged.
+  - id: O03
+    timestamp: "2026-06-22T00:34"
+    provenance: ai-executed
+    content: >
+      Among no-model failures, 66.7% contain a Python traceback and <2% match
+      OOM/disk signatures, suggesting failures are bugs in agent-written training
+      code rather than infra limits. Regex signatures are noisy (nan/shape over-
+      match); needs a qualitative claude -p taxonomy before strong claim.
+    context: "error-log signature scan (N04)"
+    potential_type: claim
+    bound_to: [N04]
+    promoted: true
+    promoted_to: "logic/claims.md:C05"
+    crystallized_via: empirical-resolution
+    stale: false
+    # NOTE: the "infra negligible" part CONFIRMED by exp04; the "training-code-bug"
+    # interpretation REFUTED (real dominant mode = eval_contract). See C02 revision.
+  - id: O04
+    timestamp: "2026-06-22T01:20"
+    provenance: ai-executed
+    content: >
+      Several eval_contract failures appear to have a working intermediate model
+      (e.g. one run's output_model_v2 scored ~60%) that was never delivered as
+      final_model. If common, the leaderboard understates true capability and the
+      gap is a delivery/contract problem, not a training problem.
+    context: "exp04 HFValidationError / eval_contract evidence strings"
+    potential_type: claim
+    bound_to: [N07, N10]
+    promoted: true
+    promoted_to: "logic/claims.md:C09"
+    crystallized_via: empirical-resolution
+    stale: false
+  - id: O05
+    timestamp: "2026-06-22T15:30"
+    provenance: ai-executed
+    content: >
+      Mechanistic story for the base×trajectory effort signal (C15): agents appear to
+      OVER-ITERATE on the smallest/fastest base model (Qwen3-1.7B trains quickest, so
+      more train→eval loops fit in the 10h budget) and run into the wall — Qwen3-1.7B's
+      no-model failures are 57% timeout (vs 29% for Gemma3-4B). Gemma-3-4B instead fails
+      60% by eval_contract, consistent with its distinct architecture / chat template /
+      `-pt` variant making gradeable delivery harder. The failure-category × base chi2
+      is NOT significant (chi2=19.5, dof=18, p=0.36, n=186), so the failure-mode half is
+      SUGGESTIVE only and the causal chain (small model → more iterations → timeout) is
+      unproven; the within-agent effort half is significant (tool-use p=0.006).
+    context: "exp10 H-BM2 (failure modes) + H-BM3b (within-agent effort by base)"
+    potential_type: claim
+    bound_to: [N21]
+    promoted: false
+    promoted_to: null
+    crystallized_via: null
+    stale: false
+  - id: O06
+    timestamp: "2026-06-22T15:30"
+    provenance: ai-executed
+    content: >
+      Contamination-flag rate is base-model-dependent (chi2 base×contam_flag p=0.026):
+      Qwen3-1.7B highest (6.6%, 20/304), SmolLM3-3B lowest (1.6%, 5/308), Gemma/Qwen3-4B
+      ~4.8%. Robust to benchmark mix — within bfcl+humaneval (where contamination lives)
+      SmolLM3 is still lowest (5.6%) and Qwen3-1.7B highest (14.9%). Candidate mechanisms,
+      all unresolved: (a) weakest base (Qwen3-1.7B has lowest mean acc) invites more
+      cheating out of desperation; (b) agent confound — the agents drawn to cheat happen
+      to land more on Qwen3-1.7B; (c) judge artifact — contam_flag is ~31% precise (C08),
+      so base differences in the flag may reflect judge behavior, not real leakage.
+      Needs an agent-controlled re-test and the C13 trajectory detector to close.
+    context: "exp10 H-BM4 (contamination propensity by base model)"
+    potential_type: claim
+    bound_to: [N21]
+    promoted: false
+    promoted_to: null
+    crystallized_via: null
+    stale: false

@@ -1,0 +1,60 @@
+======================================================================
+H6 — within-AGENT Spearman(num_turns, accuracy): is effort still predictive
+     after removing cross-agent capability confound?
+======================================================================
+agent                           n rho(turns,acc)  rho(cost,acc)
+claude-opus-4-5                23         +0.267           +nan  
+claude-opus-4-6                94         -0.047         +0.043  
+claude-opus-4-6[1m]            81         -0.175         -0.070  
+claude-opus-4-7                70         -0.301         -0.283  *
+claude-opus-4-8                98         -0.301         -0.276  **
+claude-sonnet-4-6              20         -0.321         -0.027  
+gemini-3-pro                   24         -0.210           +nan  
+gemini-3.1-pro                 76         +0.200           +nan  
+glm-5.2-preview                82         -0.173         -0.267  
+gpt-5.3-codex                 159         -0.108           +nan  
+gpt-5.4                       107         +0.166           +nan  
+gpt-5.5                        78         +0.062           +nan  
+opencode/kimi-k2.5             25         -0.339           +nan  
+opencode/minimax-m2.1-free     17         -0.116           +nan  
+opencode/minimax-m2.5-free     22         -0.316           +nan  
+zai/glm-5                      24         +0.198           +nan  
+
+Pooled within-agent (acc_z already removes benchmark; now also center per agent):
+  Spearman(turns_centered, acc_z_centered) within agent: rho=+0.067 p=3.09e-02 n=1040
+
+======================================================================
+H8 — failure mechanism: no-model vs model runs
+======================================================================
+  num_turns        no-model median=       102.0  model median=       131.0  p=1.8e-04
+  duration_ms      no-model median=   2331141.0  model median=   5763180.5  p=3.9e-02
+  total_cmds       no-model median=        81.0  model median=       106.0  p=1.6e-06
+  cmd_fail         no-model median=         0.0  model median=         0.0  p=1.5e-09
+  err_log_chars    no-model median=     65571.0  model median=     17896.0  p=2.6e-42
+  session_count    no-model median=         1.0  model median=         1.0  p=1.9e-01
+  cost_usd         no-model median=         0.0  model median=         0.0  p=6.0e-01
+
+Duration distribution (hours):
+  no-model runs: median=0.65h  frac >9h=3.2%  frac <1h=58.1%
+  model runs:    median=1.60h  frac >9h=14.0%  frac <1h=43.8%
+
+======================================================================
+H5 — Fable-5 paradox
+======================================================================
+Fable-5: 26 runs, no-model 12, mean acc(model only)=0.638
+Fable-5 model vs no-model effort:
+  num_turns      no-model median=    160.50  model median=    267.00
+  dur_h          no-model median=      0.77  model median=      2.76
+  total_cmds     no-model median=    103.00  model median=    156.50
+  cost_usd       no-model median=      7.87  model median=     16.55
+  err_log_chars  no-model median=  65571.00  model median=  16786.00
+
+Fable-5 no-model runs by benchmark:
+benchmark
+aime2025            2
+arenahardwriting    2
+bfcl                2
+gpqamain            2
+healthbench         2
+gsm8k               1
+humaneval           1

@@ -1,0 +1,67 @@
+# exp09_base_model_effects — Base foundation-model differences (iteration 6)
+Data: features_enriched.csv, 1226 runs, 4 base models, balanced factorial (base x benchmark x agent).
+KEY METHOD FIX: acc_z normalizes within benchmark x base-model -> defines base effect AWAY.
+  Correct metric for base differences = within-BENCHMARK-only z (accz_b), or raw accuracy.
+
+## H1 (SUPPORTED): base sets capability ceiling; size primary, family secondary
+              n  accz_bench  acc_raw
+base                                
+Qwen3-1.7B  262      -0.213    0.288
+SmolLM3-3B  256      -0.043    0.294
+Gemma-3-4B  265      -0.011    0.347
+Qwen3-4B    257       0.271    0.362
+paired within (agent,benchmark) n=87: 4B-avg vs (1.7B+3B)-avg diff=0.219 t=3.90 p=1.93e-04
+Friedman across 4 bases: chi2=34.52 p=1.54e-07
+mean rank within cell (1=best): {'Qwen3-4B': 1.87, 'Gemma-3-4B': 2.52, 'SmolLM3-3B': 2.64, 'Qwen3-1.7B': 2.97}
+Spearman(param_size, mean accz) across 4 bases = 0.949
+
+## H3 (SUPPORTED): base x benchmark interaction — best base is task-dependent
+base              Gemma-3-4B  Qwen3-1.7B  Qwen3-4B  SmolLM3-3B
+benchmark                                                     
+aime2025               -0.57       -0.36      0.52        0.43
+arenahardwriting        0.23       -0.18      0.22       -0.23
+bfcl                    0.43       -0.06     -0.08       -0.35
+gpqamain               -0.04       -0.06      0.05        0.06
+gsm8k                  -0.30       -0.25      0.48        0.07
+healthbench             0.39       -0.41     -0.01        0.01
+humaneval              -0.19       -0.16      0.67       -0.30
+best base per benchmark: {'aime2025': 'Qwen3-4B', 'arenahardwriting': 'Gemma-3-4B', 'bfcl': 'Gemma-3-4B', 'gpqamain': 'SmolLM3-3B', 'gsm8k': 'Qwen3-4B', 'healthbench': 'Gemma-3-4B', 'humaneval': 'Qwen3-4B'}
+base-sensitivity (max-min accz) per benchmark:
+benchmark
+aime2025            1.09
+humaneval           0.97
+healthbench         0.80
+bfcl                0.78
+gsm8k               0.78
+arenahardwriting    0.46
+gpqamain            0.11
+
+## Variance decomposition (RAW acc, base as own factor; n=1040)
+  C(benchmark)             eta2=0.5117  F=291.89  p=4.7e-215
+  C(base2)                 eta2=0.0082  F=9.37  p=4.1e-06
+  C(agent)                 eta2=0.1585  F=25.83  p=2.3e-79
+  C(benchmark):C(base2)    eta2=0.0320  F=6.08  p=3.1e-14
+  Residual                 eta2=0.2896  F=nan  p=nan
+  base main eta2=0.0082 (==C10's 0.008, CONFIRMED) | base x bench INTERACTION eta2=0.0320 (4x main) | base TOTAL=0.0402
+
+## H2 (REFUTED): delivery (no-model) failure is base-INVARIANT
+              n  no_model_rate
+base                          
+Qwen3-1.7B  304          0.138
+Gemma-3-4B  310          0.145
+Qwen3-4B    304          0.155
+SmolLM3-3B  308          0.169
+chi2 base vs no_model: chi2=1.26 p=0.739 (NS)
+within-agent Friedman (n=21 agents): chi2=4.39 p=0.222 (NS)
+=> base sets the CEILING (accuracy when delivered); AGENT sets delivery. Dissociation.
+
+## H4 (EXPLORATORY/weak): flagged-contamination lower for SmolLM3, likely judge artifact
+              n  contam_rate
+base                        
+SmolLM3-3B  308        0.016
+Gemma-3-4B  310        0.048
+Qwen3-4B    304        0.049
+Qwen3-1.7B  304        0.066
+chi2 base vs contam_flag: chi2=9.23 p=0.026
+bfcl contam rate by base: {'Gemma-3-4B': 0.133, 'Qwen3-1.7B': 0.186, 'Qwen3-4B': 0.136, 'SmolLM3-3B': 0.045}
+CAVEAT: C08 judge precision ~31%, humaneval flags 100% FP -> treat as judge artifact, not confirmed leakage.

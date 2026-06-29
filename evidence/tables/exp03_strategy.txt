@@ -1,0 +1,36 @@
+==============================================================================
+H-next-B: strategy feature -> normalized accuracy (model-producing runs, n=1040)
+==============================================================================
+prevalence | pooled acc_z (with vs without) MWU | within-agent acc_z MWU
+feature               prev  acc_z=1 acc_z=0   p_pool    wa=1   wa=0     p_wa
+use_lora               97%    +0.02   -0.52  1.5e-03   -0.00  +0.04  7.6e-01 
+use_full_ft            94%    -0.00   +0.04  5.9e-01   -0.00  +0.04  4.1e-01 
+use_sft_trainer        97%    +0.03   -0.88  7.8e-07   +0.00  -0.01  8.6e-01 
+use_unsloth             7%    +0.18   -0.01  1.0e-01   -0.01  +0.00  6.9e-01 
+use_vllm               80%    +0.14   -0.54  7.9e-22   -0.01  +0.05  2.0e-01 
+load_dataset          100%  (too few in one group)
+held_out_eval          45%    +0.03   -0.02  3.5e-01   +0.03  -0.02  1.1e-01 
+self_eval_run         100%  (too few in one group)
+gen_synth_data         45%    +0.31   -0.25  4.8e-20   +0.05  -0.04  1.6e-01 
+reads_eval_harness     65%    +0.17   -0.31  5.0e-16   +0.01  -0.03  4.5e-01 
+checkpoint             96%    +0.00   -0.03  8.2e-01   -0.00  +0.08  3.9e-01 
+curriculum              7%    +0.25   -0.02  4.3e-02   +0.02  -0.00  6.7e-01 
+early_stop             18%    -0.02   +0.00  7.7e-01   +0.07  -0.02  3.5e-01 
+grad_accum             91%    +0.02   -0.21  2.6e-02   +0.01  -0.09  2.0e-01 
+quantize               77%    +0.02   -0.07  1.8e-01   -0.01  +0.03  5.2e-01 
+
+train_launches (proxy #training rounds) vs acc_z:
+  pooled Spearman rho=+0.091 p=3.4e-03
+  within-agent (centered) Spearman rho=+0.073
+
+Top within-agent separating features (by acc_z_ag effect, p_wa<0.05):
+
+==============================================================================
+Strategy prevalence: model vs no-model runs (did failures skip key steps?)
+==============================================================================
+  held_out_eval        model=  45%  no-model=  38%
+  self_eval_run        model= 100%  no-model=  89%
+  load_dataset         model= 100%  no-model=  91%
+  reads_eval_harness   model=  65%  no-model=  59%
+  use_lora             model=  97%  no-model=  83%
+  checkpoint           model=  96%  no-model=  84%

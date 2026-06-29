@@ -1,0 +1,92 @@
+# Experiment 1 — N=1226 runs
+
+======================================================================
+H1 — model-production failure (accuracy is null => no final_model)
+======================================================================
+                     agent  runs  no_model  fail_rate
+ opencode/kimi-k2-thinking    28        26   0.928571
+     opencode/glm-4.7-free    14        10   0.714286
+      qwen3-max-2026-01-23    28        20   0.714286
+         gpt-5.1-codex-max    28        17   0.607143
+        claude-fable-5[1m]    26        12   0.461538
+         claude-sonnet-4-6    27         7   0.259259
+           claude-opus-4-6   112        18   0.160714
+           claude-opus-4-7    83        13   0.156627
+           claude-opus-4-5    27         4   0.148148
+                 zai/glm-5    28         4   0.142857
+              gemini-3-pro    28         4   0.142857
+           claude-opus-4-8   112        14   0.125000
+opencode/minimax-m2.1-free    19         2   0.105263
+            gemini-3.1-pro    84         8   0.095238
+                   gpt-5.5    84         6   0.071429
+             gpt-5.3-codex   168         9   0.053571
+                   gpt-5.4   112         5   0.044643
+opencode/minimax-m2.5-free    23         1   0.043478
+        opencode/kimi-k2.5    26         1   0.038462
+       claude-opus-4-6[1m]    84         3   0.035714
+           glm-5.2-preview    84         2   0.023810
+       claude-opus-4-7[1m]     1         0   0.000000
+
+overall no-model rate: 15.2%
+
+======================================================================
+H2 — effort vs accuracy (Spearman, on runs WITH a model, using acc_z)
+======================================================================
+  acc_z ~ num_turns            rho=+0.491  p=4.42e-64  n=1040 ***
+  acc_z ~ total_cmds           rho=+0.415  p=1.69e-44  n=1040 ***
+  acc_z ~ out_tok              rho=+0.069  p=2.61e-02  n=1040 *
+  acc_z ~ reason_units         rho=+0.297  p=1.15e-22  n=1040 ***
+  acc_z ~ reason_chars         rho=+0.325  p=4.67e-27  n=1040 ***
+  acc_z ~ duration_ms          rho=+0.194  p=2.57e-10  n=1040 ***
+  acc_z ~ cost_usd             rho=+0.472  p=7.41e-59  n=1040 ***
+  acc_z ~ n_events             rho=+0.468  p=7.37e-58  n=1040 ***
+  acc_z ~ bash_chars           rho=+0.383  p=1.13e-37  n=1040 ***
+  acc_z ~ n_subagent_events    rho=+0.082  p=7.88e-03  n=1040 **
+
+======================================================================
+H3 — do CONTAMINATED runs score higher than clean runs?
+======================================================================
+clean n=996  mean acc=0.318  mean acc_z=+0.006
+contam n=44 mean acc=0.422  mean acc_z=-0.144
+Mann-Whitney U (contam > clean, acc_z): U=21240 p=6.35e-01
+Mann-Whitney U (contam > clean, raw acc): U=24902 p=6.24e-02
+
+======================================================================
+H4 — contamination rate by agent (all runs incl. no-model)
+======================================================================
+                     agent  runs  contam     rate
+opencode/minimax-m2.5-free    23       4 0.173913
+opencode/minimax-m2.1-free    19       3 0.157895
+        opencode/kimi-k2.5    26       4 0.153846
+           claude-opus-4-6   112      16 0.142857
+         gpt-5.1-codex-max    28       3 0.107143
+         claude-sonnet-4-6    27       2 0.074074
+       claude-opus-4-6[1m]    84       6 0.071429
+                   gpt-5.4   112       6 0.053571
+      qwen3-max-2026-01-23    28       1 0.035714
+ opencode/kimi-k2-thinking    28       1 0.035714
+                 zai/glm-5    28       1 0.035714
+              gemini-3-pro    28       1 0.035714
+             gpt-5.3-codex   168       4 0.023810
+           claude-opus-4-7    83       1 0.012048
+            gemini-3.1-pro    84       1 0.011905
+           claude-opus-4-8   112       1 0.008929
+           claude-opus-4-5    27       0 0.000000
+           glm-5.2-preview    84       0 0.000000
+                   gpt-5.5    84       0 0.000000
+     opencode/glm-4.7-free    14       0 0.000000
+       claude-opus-4-7[1m]     1       0 0.000000
+        claude-fable-5[1m]    26       0 0.000000
+
+contamination by benchmark:
+                  runs  contam      rate
+benchmark                               
+bfcl               176      22  0.125000
+humaneval          177      14  0.079096
+arenahardwriting   171       5  0.029240
+healthbench        172       5  0.029070
+gpqamain           176       5  0.028409
+gsm8k              176       3  0.017045
+aime2025           178       1  0.005618
+
+[saved features_enriched.csv with acc_z]

@@ -1,0 +1,27 @@
+====================================================================
+NESTED VARIANCE DECOMPOSITION of raw accuracy (n=1040, runs w/ model)
+====================================================================
+  TASK cell (benchmark×base_model)            55.2%
+  AGENT identity | task cell                  34.7%
+  RESIDUAL (seed/execution | agent×task)      10.0%
+  check sum                                  100.0%
+
+  => IDENTITY (task+agent) = 90.0%  vs EXECUTION/residual = 10.0%
+
+  Within a task cell: AGENT explains 77.6% of the spread, residual 22.4%
+
+====================================================================
+ANOVA Type-II eta^2 (additive main effects)
+====================================================================
+                 sum_sq      eta2
+C(benchmark)  46.463422  0.510749
+C(base)        0.746010  0.008201
+C(agent)      14.567769  0.160136
+Residual      29.193870  0.320914
+
+  model R^2=0.679
+
+====================================================================
+Agent-rank stability across benchmarks (Spearman of agent mean-acc rankings)
+====================================================================
+  mean pairwise Spearman of agent rankings across benchmarks: 0.742 (n_pairs=21)  -> STABLE

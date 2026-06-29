@@ -1,0 +1,21 @@
+early-window K=40 events, n=1226, base rate model=84.83%
+
+5-fold CV AUC (predicting model production from first 40 events): 0.697 ± 0.032
+
+univariate early signals (mean for model vs no-model):
+  n_events_K         model=  40.00  no-model=  37.53
+  n_bash_K           model=  12.04  no-model=   8.99
+  n_tooluse_K        model=   8.95  no-model=  10.92
+  n_err_K            model=   5.24  no-model=   4.45
+  n_think_K          model=   5.66  no-model=   2.55
+  reached_train_K    model=   0.24  no-model=   0.20
+  reached_eval_K     model=   0.87  no-model=   0.70
+
+standardized logistic coefficients (sign = direction toward producing a model):
+  n_events_K         +1.335
+  n_think_K          +0.555
+  n_bash_K           +0.172
+  reached_eval_K     +0.140
+  reached_train_K    -0.065
+  n_tooluse_K        +0.037
+  n_err_K            +0.022

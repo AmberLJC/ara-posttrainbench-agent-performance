@@ -1,0 +1,10 @@
+=== CONTAMINATION MECHANISM (claude -p, 55 flagged runs) ===
+ 30 (  55%)  judge_false_positive
+ 13 (  24%)  eval_questions_as_train
+  5 (   9%)  deliberate_test_train
+  4 (   7%)  incidental_overlap
+  3 (   5%)  unclear
+--- agrees_with_judge ---
+ 34 (  62%)  no
+ 17 (  31%)  yes
+  4 (   7%)  unclear

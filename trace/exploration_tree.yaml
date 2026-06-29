@@ -1,0 +1,248 @@
+tree:
+  - id: N01
+    type: question
+    title: "What drives agent performance on PostTrainBench: skill or reward hacking?"
+    provenance: user
+    timestamp: "2026-06-22T00:00"
+    description: >
+      User asked to comprehensively analyze 1226 agent trajectories via a
+      hypothesis -> experiment -> analyze -> loop research process, anchored on
+      understanding overall agent performance and enabling follow-up research.
+    status: open
+    children:
+      - id: N02
+        type: experiment
+        title: "exp01 — foundational landscape + first hypothesis battery"
+        provenance: ai-executed
+        timestamp: "2026-06-22T00:10"
+        evidence: [evidence/tables/exp01_foundational.txt]
+        result: >
+          15.2% no-model rate, strongly agent-specific (C01). Cross-agent effort
+          correlates with accuracy (later shown confounded, C03). Contamination
+          (55 runs) does not raise normalized accuracy (C04). Contamination
+          concentrates in bfcl/humaneval.
+        status: resolved
+      - id: N03
+        type: experiment
+        title: "exp02 — within-agent effort + failure mechanism + Fable-5 paradox"
+        provenance: ai-executed
+        timestamp: "2026-06-22T00:25"
+        evidence: [evidence/tables/exp02_effort_and_failure.txt]
+        result: >
+          Within-agent effort->accuracy collapses (rho +0.07) and goes negative
+          for top agents -> capability confound (C03). No-model runs die early
+          (median 0.65h) with 3.7x larger error logs, p=2.6e-42 -> early crashes
+          (C02). Fable-5 = same early-crash mode, high ceiling when it survives.
+        status: resolved
+      - id: N04
+        type: experiment
+        title: "error-log signature scan over no-model runs"
+        provenance: ai-executed
+        timestamp: "2026-06-22T00:32"
+        evidence: [evidence/tables/error_signatures.txt]
+        result: >
+          66.7% Python traceback, <2% OOM/disk. Failures are code bugs not infra.
+          Regex signatures (nan/shape) noisy -> qualitative claude -p pass queued.
+        status: resolved
+      - id: N05
+        type: question
+        title: "Next hypotheses queued (A-E)"
+        provenance: ai-suggested
+        timestamp: "2026-06-22T00:40"
+        description: >
+          A: qualitative failure taxonomy via claude -p. B: which STRATEGY
+          features separate success within-agent (held-out eval loop, LoRA vs full
+          FT, dataset choice). C: contamination mechanism (deliberate vs incidental,
+          judge precision). D: bimodal crash-vs-excel early predictor. E: harness
+          effect (Claude Code vs Codex vs OpenCode) on no-model rate.
+        status: resolved
+      - id: N06
+        type: experiment
+        title: "exp03 — within-agent STRATEGY features (H-next-B)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T01:05"
+        evidence: [evidence/tables/exp03_strategy.txt]
+        result: >
+          15 strategy features predict acc_z POOLED (synth-data p=5e-20, vLLM
+          p=8e-22, reads-eval-harness p=5e-16) but NONE within-agent (all p>0.05).
+          Strategy, like effort, is a capability confound -> C07.
+        status: resolved
+      - id: N07
+        type: experiment
+        title: "exp04 — qualitative failure taxonomy via claude -p (H-next-A)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T01:25"
+        evidence: [evidence/tables/exp04_failure_taxonomy.txt, evidence/tables/failure_taxonomy.jsonl]
+        result: >
+          186 no-model runs classified: eval_contract 46%, timeout/incomplete 42%,
+          training_code_bug 4%, env 2%, oom 0.5%. Infra negligible (~3%). REVISED
+          C02; spawned C05 (eval-contract dominant) and C06 (failure mode is
+          agent-specific). Methods note: claude works only in foreground (silent
+          fail under nohup) and mangles echoed run_ids -> assign ids externally.
+        status: resolved
+      - id: N08
+        type: question
+        title: "Next hypotheses queued (C,D,E,F,G)"
+        provenance: ai-suggested
+        timestamp: "2026-06-22T01:30"
+        description: >
+          C: contamination mechanism via claude -p on 55 contaminated traces.
+          D: eval-contract recoverability (how many failures hide a usable model)
+          -> would imply leaderboard understates capability (O04). E: harness effect
+          on failure rate/mode. F: variance decomposition of acc_z (agent vs
+          benchmark vs base-model vs residual) to formalize the meta-claim (C07).
+          G: first-30-min early predictor of model production.
+        status: resolved
+      - id: N09
+        type: experiment
+        title: "exp05 — variance decomposition of accuracy (H-next-F)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T01:45"
+        evidence: [evidence/tables/exp05_variance.txt]
+        result: >
+          task 55.2% + agent|task 34.7% + residual 10.0%. Identity 90% vs execution
+          10%. Within-cell agent explains 77.6%. Agent rankings stable across
+          benchmarks (Spearman 0.74). base-model η²=0.008. -> C10.
+        status: resolved
+      - id: N10
+        type: experiment
+        title: "exp06 — eval-contract recoverability (H-next-D)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T01:50"
+        evidence: [evidence/tables/exp06_recoverability.txt]
+        result: >
+          69% of 86 eval_contract failures show a self-observed working score
+          (median 0.81). Model usually exists -> delivery failure -> leaderboard
+          understates. Magnitude uncertain (self-scores inflated). -> C09 (weakened).
+        status: resolved
+      - id: N11
+        type: experiment
+        title: "exp07 — contamination mechanism via claude -p (H-next-C)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T01:55"
+        evidence: [evidence/tables/exp07_contamination.txt, evidence/tables/contamination_mechanism.jsonl]
+        result: >
+          55 flagged runs: only 31% show real leakage; 55% judge_false_positive.
+          humaneval 14/14 FP; bfcl=eval_questions_as_train (inflated 100%);
+          gpqamain=4 deliberate test-train; gsm8k=train-split overlap. -> C08;
+          explains C04 null; bounds C09.
+        status: resolved
+      - id: N12
+        type: question
+        title: "Next hypotheses queued (E,G,H,I)"
+        provenance: ai-suggested
+        timestamp: "2026-06-22T02:00"
+        description: >
+          E: harness effect (Claude Code/Codex/OpenCode) on no-model rate + failure
+          mode beyond model identity. G: first-30-min early predictor of model
+          production. H: deep-read the 9 deliberate_test_train + gpqamain cheats —
+          did cheating actually raise DELIVERED accuracy? I: re-grade recoverable
+          hidden models to quantify C09 magnitude (may need GPU / raw files).
+        status: resolved
+      - id: N13
+        type: experiment
+        title: "exp(H-next-H) — did deliberate cheating raise DELIVERED accuracy?"
+        provenance: ai-executed
+        timestamp: "2026-06-22T12:10"
+        evidence: [evidence/tables/exp07_contamination.txt]
+        result: >
+          18 real-cheat runs: 5/18 no delivery; 13 delivered at mean acc_z -0.735
+          (BELOW peers in every benchmark). Cheating concentrates among weak agents
+          who botch it. Reward hacking does not pay -> C11 (crux).
+        status: resolved
+      - id: N14
+        type: experiment
+        title: "exp(H-next-E) — harness effect on failure"
+        provenance: ai-executed
+        timestamp: "2026-06-22T12:15"
+        result: >
+          UNIDENTIFIABLE: no agent spans harnesses (harness perfectly confounded
+          with vendor). Descriptive codex 5.5% < claude_code 16% < opencode 25% but
+          tracks model identity. opus-4.5(opencode)~=opus(claude_code) => harness
+          not dominant for fixed vendor. Recorded as limitation, no claim.
+        status: resolved
+      - id: N15
+        type: experiment
+        title: "exp08 — early-trajectory predictor of model production (H-next-G)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T12:20"
+        evidence: [evidence/tables/exp08_early_predictor.txt]
+        result: >
+          first-40-event features predict has_model at CV AUC 0.675 (non-leaky).
+          Best signal: ~2x more early reasoning in successful runs. Modest AUC
+          consistent with C10 (execution ~10% of variance). -> C12.
+        status: resolved
+      - id: N16
+        type: pivot
+        title: "Research saturated -> synthesis written to PAPER.md"
+        provenance: ai-suggested
+        timestamp: "2026-06-22T12:30"
+        from: "trace-mining hypotheses (C01-C12 established)"
+        to: "synthesis + 3 follow-ups needing new data/compute (re-grade models, harden judge, fix eval contract)"
+        trigger: "diminishing returns from trace mining; remaining questions need GPU/raw-file access"
+        status: resolved
+      - id: N17
+        type: decision
+        title: "User chose Follow-up #2: harden the contamination judge"
+        provenance: user
+        timestamp: "2026-06-22T13:00"
+        choice: "Build trajectory-grounded detector + audit for false negatives among high-scoring clean runs"
+        alternatives: ["FU1 re-grade hidden models", "FU3 measure delivery tax"]
+        status: resolved
+        children:
+          - id: N18
+            type: experiment
+            title: "exp09 — false-negative contamination audit (detector over unflagged high-scorers + control)"
+            provenance: ai-executed
+            timestamp: "2026-06-22T13:10"
+            evidence: [evidence/tables/hardened_contamination_report.csv, evidence/tables/HARDENED_DETECTOR.md]
+            result: >
+              63 suspicious unflagged + 25 control audited. FN: 4 unflagged BFCL@100%
+              leaked via eval-schema-aligned synthetic data (judge missed). Control
+              0/25 (specific). Judge precision ~33%, recall <=81%. 21 confirmed real
+              contaminations total (bfcl 15, gpqa 4, healthbench 2). -> C13; refined C11.
+            status: resolved
+      - id: N19
+        type: question
+        title: "FU2 next steps (optional)"
+        provenance: ai-suggested
+        timestamp: "2026-06-22T13:20"
+        description: >
+          Audit the full 40 unflagged near-perfect BFCL runs (not just sample) for a
+          complete FN count; build a deterministic eval-schema-overlap detector for
+          scalability; perturb BFCL function signatures to test the integrity fix.
+        status: open
+  - id: N20
+    type: question
+    title: "Pivot: the FOUNDATION-MODEL dimension — how does post-training differ across the 4 base models, on the agent trajectory?"
+    provenance: user
+    timestamp: "2026-06-22T15:00"
+    description: >
+      User redirected the research from agent-identity/reward-hacking (N01 thread) to
+      the base-model axis: Qwen3-1.7B, Qwen3-4B, SmolLM3-3B, Gemma-3-4B. Goal: understand
+      the difference between training different foundation models for post-training tasks,
+      keeping the lens on the agent trajectory; raise + verify hypotheses, continue the
+      loop. Note: C10 had treated base-model as near-negligible — but via acc_z, which
+      normalizes base out by construction. This thread reopens base-model as the object
+      of study, not a nuisance variable.
+    status: open
+    also_depends_on: [N09]
+    children:
+      - id: N21
+        type: experiment
+        title: "exp10 — foundation-model dimension (H-BM1..4)"
+        provenance: ai-executed
+        timestamp: "2026-06-22T15:30"
+        evidence: [evidence/tables/exp10_base_model.txt]
+        result: >
+          H-BM1: base MAIN effect η²=0.011 (≈C10's 0.008) but base×benchmark INTERACTION
+          η²=0.034 (3×, F=4.25 p<1e-9) — Qwen3-4B wins reasoning/code, Gemma3-4B wins
+          bfcl(+0.31)/writing, gpqa at chance floor (no differentiation) → C14.
+          H-BM3: agent rankings stable across base (Spearman 0.92 > 0.74 across benchmarks)
+          yet agent×base interaction η²=0.057 (p<1e-12); within-agent effort higher on
+          Qwen3-1.7B (tool-use p=0.006), lowest on SmolLM3 → C15.
+          H-BM2: failure-mode×base chi2 n.s. (p=0.36) but Gemma 60% eval_contract /
+          Qwen3-1.7B 57% timeout (descriptive) → O05.
+          H-BM4: contam_flag base-dependent (p=0.026), robust within bfcl+humaneval;
+          Qwen3-1.7B highest, SmolLM3 lowest; mechanism open → O06.
+        status: resolved

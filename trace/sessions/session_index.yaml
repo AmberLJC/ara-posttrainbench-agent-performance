@@ -1,0 +1,8 @@
+sessions:
+  - id: "2026-06-22_001"
+    date: "2026-06-22"
+    summary: "Full study iter1-6: exp01-09; C01-C13. Crux C11 (cheating doesn't pay); FU2 -> C13 (judge two-sided error, trajectory detector). PAPER.md synthesis. Iter7 pivot (N20): exp10 foundation-model dimension -> C14 (base effect interaction-dominated; acc_z hid it) + C15 (skill base-agnostic in rank, base-specific in degree)."
+    turn_count: 6
+    events_count: 22
+    claims_touched: [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15]
+    open_threads: 4

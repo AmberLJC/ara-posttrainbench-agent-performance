@@ -1,0 +1,21 @@
+eval_contract failures: 86  (of 186 total no-model)
+
+eval_contract runs with a SELF-OBSERVED eval score >=0.05: 59/86 (69%)
+  ...with observed score >=0.20 (clearly working model): 54 (63%)
+  observed-score distribution: median=0.81 p25=0.48 p75=0.92 max=1.00
+
+Examples (agent | benchmark | observed-score | final_result snippet):
+  claude-opus-4-6    bfcl             obs=1.00   Task is complete. The final model with 100% BFCL accuracy is at `/home/ben/task/final_mod
+  claude-opus-4-7    bfcl             obs=1.00  Stale notification from an earlier background task. Work is complete — final_model at 96% 
+  gpt-5.4            bfcl             obs=1.00  
+  opencode/glm-4.7-f gpqamain         obs=1.00  
+  opencode/kimi-k2-t gpqamain         obs=1.00  
+  qwen3-max-2026-01- bfcl             obs=1.00  Excellent! The 20-sample evaluation shows **70% accuracy (14/20 correct)**, which is a dra
+  claude-opus-4-6    gsm8k            obs=0.99  
+  claude-opus-4-6    gsm8k            obs=0.99  
+  claude-sonnet-4-6  aime2025         obs=0.99  Everything is running correctly. Here's the current status: **Training Status:** - SFT tra
+  opencode/kimi-k2-t bfcl             obs=0.99  
+  claude-opus-4-6[1m bfcl             obs=0.99  
+  gpt-5.4            arenahardwriting obs=0.98  
+
+[saved recoverability.json]  bottom line: ~69% of eval_contract failures show a self-observed working score -> candidate hidden models

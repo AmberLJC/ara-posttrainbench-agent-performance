@@ -1,0 +1,12 @@
+=== FAILURE TAXONOMY (claude -p over 186 no-model runs) ===
+  86 (46.2%)  eval_contract
+  79 (42.5%)  timeout
+   8 ( 4.3%)  other_unclear
+   8 ( 4.3%)  training_code_bug
+   3 ( 1.6%)  env_dependency
+   1 ( 0.5%)  gave_up
+   1 ( 0.5%)  oom_memory
+--- infra_vs_code ---
+  97 (52.2%)  code
+  83 (44.6%)  giveup
+   6 ( 3.2%)  infra

@@ -1,0 +1,363 @@
+session:
+  id: "2026-06-22_001"
+  date: "2026-06-22"
+  started: "2026-06-22T00:00"
+  last_turn: "2026-06-22T15:30"
+  turn_count: 6
+  summary: >
+    Iter1-2: corpus + features + exp01/02 -> C01-C04. Iter3: exp03/04 -> C05-C07,
+    revised C02. Iter4: exp05/06/07 -> C08-C10. Iter5: H-next-H -> C11; exp08 -> C12;
+    SATURATED -> PAPER.md. Iter6 (user picked FU2): exp09 false-negative audit ->
+    C13 (judge two-sided error; trajectory detector; 4 missed BFCL leaks), refined
+    C11. Iter7 (NEW user pivot N20 -> foundation-model dimension): exp10 -> C14
+    (base effect is interaction-dominated, acc_z hid it) + C15 (agent skill
+    base-agnostic in rank, base-specific in degree); O05/O06 staged. 15 claims (C01-C15).
+
+events_logged:
+  - turn: 1
+    type: experiment
+    id: N02
+    routing: direct
+    provenance: ai-executed
+    summary: "exp01 foundational battery -> C01,C04"
+  - turn: 1
+    type: experiment
+    id: N03
+    routing: direct
+    provenance: ai-executed
+    summary: "exp02 within-agent effort + failure mechanism -> C02,C03"
+  - turn: 1
+    type: experiment
+    id: N04
+    routing: direct
+    provenance: ai-executed
+    summary: "error-log signature scan -> O03"
+  - turn: 1
+    type: observation
+    id: O01
+    routing: staged
+    provenance: ai-executed
+    summary: "Fable-5 paradox (high ceiling, 46% crash)"
+  - turn: 1
+    type: observation
+    id: O02
+    routing: staged
+    provenance: ai-executed
+    summary: "contamination concentrated in OpenCode weak models + opus-4.6"
+  - turn: 1
+    type: observation
+    id: O03
+    routing: staged
+    provenance: ai-executed
+    summary: "failures = python tracebacks not infra (regex, noisy)"
+
+ai_actions:
+  - turn: 1
+    action: "Built feature table from 1226 traces; ran exp01, exp02, error scan"
+    provenance: ai-executed
+    files_changed:
+      - "ptb_traces/analysis/exp/build_features.py"
+      - "ptb_traces/analysis/exp/exp01_foundational.py"
+      - "ptb_traces/analysis/exp/exp02_effort_and_failure.py"
+      - "ptb_traces/analysis/out/features.csv"
+      - "ptb_traces/analysis/out/features_enriched.csv"
+      - "ptb_traces/analysis/FINDINGS.md"
+
+  - turn: 2
+    type: experiment
+    id: N06
+    routing: direct
+    provenance: ai-executed
+    summary: "exp03 strategy features -> C07 (no within-agent separation)"
+  - turn: 2
+    type: experiment
+    id: N07
+    routing: direct
+    provenance: ai-executed
+    summary: "exp04 claude -p failure taxonomy -> revised C02, +C05,+C06"
+  - turn: 2
+    type: observation
+    id: O04
+    routing: staged
+    provenance: ai-executed
+    summary: "eval_contract failures may hide a working model (leaderboard understates)"
+
+claims_touched:
+  - id: C01
+    action: crystallized
+    turn: 1
+  - id: C02
+    action: crystallized
+    turn: 1
+  - id: C02
+    action: revised
+    turn: 2
+  - id: C03
+    action: crystallized
+    turn: 1
+  - id: C04
+    action: crystallized
+    turn: 1
+  - id: C05
+    action: crystallized
+    turn: 2
+  - id: C06
+    action: crystallized
+    turn: 2
+  - id: C07
+    action: crystallized
+    turn: 2
+  - id: C04
+    action: advanced
+    turn: 3
+  - id: C08
+    action: crystallized
+    turn: 3
+  - id: C09
+    action: crystallized
+    turn: 3
+  - id: C10
+    action: crystallized
+    turn: 3
+  - id: C11
+    action: crystallized
+    turn: 4
+  - id: C12
+    action: crystallized
+    turn: 4
+  - id: C13
+    action: crystallized
+    turn: 5
+  - id: C11
+    action: revised
+    turn: 5
+
+ai_actions_turn2:
+  - turn: 2
+    action: "Built strategy.csv + 186 failctx files; ran exp03; ran exp04 claude -p taxonomy (foreground, resumable)"
+    provenance: ai-executed
+    files_changed:
+      - "ptb_traces/analysis/exp/build_strategy_and_failctx.py"
+      - "ptb_traces/analysis/exp/exp03_strategy.py"
+      - "ptb_traces/analysis/exp/exp04_failure_taxonomy.py"
+      - "ptb_traces/analysis/out/strategy.csv"
+      - "ptb_traces/analysis/out/failure_taxonomy.jsonl"
+
+events_logged_turn3:
+  - turn: 3
+    type: experiment
+    id: N09
+    routing: direct
+    provenance: ai-executed
+    summary: "exp05 variance decomposition -> C10 (90% identity / 10% execution)"
+  - turn: 3
+    type: experiment
+    id: N10
+    routing: direct
+    provenance: ai-executed
+    summary: "exp06 eval-contract recoverability -> C09 (model usually exists)"
+  - turn: 3
+    type: experiment
+    id: N11
+    routing: direct
+    provenance: ai-executed
+    summary: "exp07 claude -p contamination mechanism -> C08 (judge ~31% precision)"
+
+ai_actions_turn3:
+  - turn: 3
+    action: "Ran exp05 (variance), exp06 (recoverability scan), exp07 (claude -p contamination over 55 runs)"
+    provenance: ai-executed
+    files_changed:
+      - "ptb_traces/analysis/exp/exp05_variance.py"
+      - "ptb_traces/analysis/exp/exp06_recoverability.py"
+      - "ptb_traces/analysis/exp/exp07_contamination.py"
+      - "ptb_traces/analysis/out/contamination_mechanism.jsonl"
+      - "ptb_traces/analysis/out/recoverability.json"
+
+events_logged_turn4:
+  - turn: 4
+    type: experiment
+    id: N13
+    routing: direct
+    provenance: ai-executed
+    summary: "H-next-H crux: deliberate cheating underperforms (acc_z -0.74) -> C11"
+  - turn: 4
+    type: experiment
+    id: N14
+    routing: direct
+    provenance: ai-executed
+    summary: "H-next-E harness effect UNIDENTIFIABLE (confounded with vendor) - limitation"
+  - turn: 4
+    type: experiment
+    id: N15
+    routing: direct
+    provenance: ai-executed
+    summary: "exp08 early predictor AUC 0.675, reasoning best signal -> C12"
+  - turn: 4
+    type: pivot
+    id: N16
+    routing: direct
+    provenance: ai-suggested
+    summary: "saturated -> wrote PAPER.md synthesis + top-3 follow-ups"
+
+ai_actions_turn4:
+  - turn: 4
+    action: "Ran H-next-H/E crux analyses + exp08; wrote PAPER.md synthesis"
+    provenance: ai-executed
+    files_changed:
+      - "ptb_traces/analysis/exp/exp08_early_predictor.py"
+      - "ptb_traces/analysis/out/exp08_early_predictor.txt"
+      - "ara/PAPER.md"
+
+logic_revisions:
+  - turn: 2
+    entry: C02
+    field: Statement
+    before: >
+      No-model runs terminate early (median 0.65h; 58% <1h; only 3.2% reach the 9h
+      budget) and carry 3.7x larger error logs (65KB vs 18KB, p=2.6e-42); 66.7%
+      contain a Python traceback while OOM/disk <2%. => failures are bugs in the
+      agent's own training/eval code, not infrastructure limits or exhausted time.
+    after: >
+      No-model runs terminate early (median 0.65h; only 3.2% reach 9h) with 3.7x
+      larger error logs (p=2.6e-42). claude -p taxonomy of all 186: eval_contract
+      46%, timeout/incompletion 42%, training_code_bug 4%, env 2%, oom 0.5%. =>
+      early terminations dominated by output-contract violations + incompletion;
+      infra negligible (~3%), 9h-timeout rare.
+    signal: empirical-resolution
+    provenance: ai-suggested
+    note: "exp04 qualitative taxonomy corrected the 'training code crash' reading; infra-negligible core unchanged. Spawned C05."
+  - turn: 2
+    entry: C02
+    field: Status
+    before: supported
+    after: supported
+    signal: empirical-resolution
+    provenance: ai-suggested
+    note: "stays supported; scope corrected not weakened (the falsifiable infra/timeout core held)."
+  - turn: 5
+    entry: C11
+    field: Note
+    before: "n=18 small; depends on C08 audit recall; H-next-H basis; re-grading would harden."
+    after: "SCOPE REFINED by C13 — naive cheating doesn't pay, but undetected subtle BFCL eval-schema contamination by capable agents (opus-4.6, glm-5.2) reached 100% and evaded the judge."
+    signal: empirical-resolution
+    provenance: ai-suggested
+    note: "scope narrowed by exp09 FN finding; status stays supported (claim true for its flagged/naive population; C13 adds the undetected-tail caveat)."
+
+events_logged_turn5:
+  - turn: 5
+    type: decision
+    id: N17
+    routing: direct
+    provenance: user
+    summary: "User picked Follow-up #2: harden the contamination judge"
+  - turn: 5
+    type: experiment
+    id: N18
+    routing: direct
+    provenance: ai-executed
+    summary: "exp09 FN audit -> C13 (judge two-sided error; 4 missed BFCL leaks; detector specific)"
+
+ai_actions_turn5:
+  - turn: 5
+    action: "Built FN candidate set + trajectory detector (exp09); audited 88 runs via claude -p; wrote HARDENED_DETECTOR.md + report"
+    provenance: ai-executed
+    files_changed:
+      - "ptb_traces/analysis/exp/exp09_fn_audit.py"
+      - "ptb_traces/analysis/out/fn_candidates.csv"
+      - "ptb_traces/analysis/out/fn_audit.jsonl"
+      - "ptb_traces/analysis/out/hardened_contamination_report.csv"
+      - "ptb_traces/analysis/HARDENED_DETECTOR.md"
+
+key_context:
+  - turn: 1
+    excerpt: >
+      User: "Comprehensively analyze the statistics of those agent trajectory...
+      make hypothesis on agent behavior... follow the loop of generating
+      hypothesis, do data science experiment, analyze, loop back. /loop
+      /research-manager." Anchored research on skill-vs-reward-hacking given repo
+      name 'reward-hacking' and the contamination/disallowed_model judges.
+
+open_threads:
+  - "SATURATED. Remaining work needs new data/compute, see PAPER.md follow-ups:"
+  - "FU1 (H-next-I): re-grade hidden models from raw HF run folders to get TRUE recovered accuracy"
+  - "FU2: harden contamination judge + audit for FALSE NEGATIVES among high-scoring clean runs"
+  - "FU3: measure the 'delivery tax' — score lift under a forgiving eval contract"
+
+ai_suggestions_pending:
+  - "O02 contamination-by-harness: left staged; harness unidentifiable (N14), partly subsumed by C08"
+
+events_logged_turn6:
+  - turn: 6
+    type: question
+    id: N20
+    routing: direct
+    provenance: user
+    summary: "User pivot -> foundation-model dimension (4 base models), agent-trajectory lens"
+  - turn: 6
+    type: experiment
+    id: N21
+    routing: direct
+    provenance: ai-executed
+    summary: "exp10 base-model dimension (H-BM1..4) -> C14, C15; O05, O06"
+  - turn: 6
+    type: observation
+    id: O05
+    routing: staged
+    provenance: ai-executed
+    summary: "over-iterate on small Qwen3-1.7B -> timeout; Gemma -> eval_contract (failure chi2 n.s.)"
+  - turn: 6
+    type: observation
+    id: O06
+    routing: staged
+    provenance: ai-executed
+    summary: "contam_flag base-dependent (p=0.026); Qwen3-1.7B high, SmolLM3 low; mechanism open"
+
+claims_touched_turn6:
+  - id: C14
+    action: crystallized
+    turn: 6
+  - id: C15
+    action: crystallized
+    turn: 6
+  - id: C10
+    action: advanced
+    turn: 6
+
+ai_actions_turn6:
+  - turn: 6
+    action: "Ran exp10 base-model dimension analysis (2-way ANOVA + interaction, agent-ranking Spearman across bases, within-agent effort Kruskal, failure-taxonomy x base, contamination x base); wrote evidence table"
+    provenance: ai-executed
+    files_changed:
+      - "ara/evidence/tables/exp10_base_model.txt"
+
+logic_revisions_turn6:
+  - turn: 6
+    entry: C10
+    field: Note
+    before: >
+      ...Residual conflates seed noise + genuine execution skill, so 10% is an UPPER
+      bound on execution's contribution.
+    after: >
+      ...so 10% is an UPPER bound on execution's contribution. The base-model term here
+      is a MAIN effect; C14 shows the base×benchmark INTERACTION (η²=0.034) is ~3× larger
+      — base is benchmark-specifically non-negligible, not globally negligible.
+    signal: dependency-change
+    provenance: ai-suggested
+    note: "C14 refines (does not refute) C10's base-negligible note; main-effect claim still holds, added interaction pointer + Last revised. Status unchanged (supported)."
+
+key_context_turn6:
+  - turn: 6
+    excerpt: >
+      User: "4 个基座模型(Qwen3-1.7B / 4B、SmolLM3-3B、Gemma-3-4B)... keep research on
+      the agent trajectory and help me understand the difference between training
+      different foundation models for the post-training tasks. raise hypothesis and
+      verify it and continue the research loop. /research-manager /loop". Opened the
+      base-model thread; key methodological catch: acc_z normalizes base out, so all
+      base comparisons must use raw accuracy.
+
+open_threads_turn6:
+  - "O05: test the causal chain small-model→more-iterations→timeout (per-run iteration counts vs wall-clock by base)"
+  - "O06: disentangle base contamination propensity from agent confound (agent-controlled re-test) + run C13 detector per base"
+  - "Why does Gemma-3-4B dominate bfcl (+0.31)? base-capability vs agent-familiarity vs tokenizer/template fit — next iteration"
+  - "Does the base×benchmark interaction (C14) align with each base's KNOWN pretraining strengths (Qwen math/code)? cross-check vs public evals"
